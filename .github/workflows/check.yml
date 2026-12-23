@@ -1,0 +1,36 @@
+name: Validate Atlas
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 14 22 * *'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check committed snapshot and offline bundle
+        run: |
+          python -m unittest discover -s tests
+          python bundle.py
+          git diff --exit-code -- Atlas.html
+      - name: Rebuild from source
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python pipeline.py
+          python -m unittest discover -s tests
+          python bundle.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          name: atlas-refresh
+          path: |
+            Atlas.html
+            docs/data.js

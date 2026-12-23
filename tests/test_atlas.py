@@ -53,3 +53,22 @@ class AtlasTests(unittest.TestCase):
             self.assertAlmostEqual(
                 m["growth"], 100 * (price / m["history"][-13][0] - 1), delta=0.01
             )
+
+    def test_annual_review_excludes_incomplete_cohorts(self):
+        for i in range(1, 12):
+            self.db.execute("INSERT INTO dim_market VALUES(?,?,0,0)", (i, str(i)))
+            for year in [2020, 2021]:
+                self.db.execute(
+                    "INSERT INTO fact_housing VALUES(?,?,100000,?)",
+                    (i, f"{year}-11-01", i * 100),
+                )
+            if i > 1:
+                self.db.execute(
+                    "INSERT INTO fact_housing VALUES(?,'2022-11-01',110000,500)", (i,)
+                )
+        self.assertEqual(list(self.db.execute("SELECT * FROM annual_review")), [])
+        self.db.execute("INSERT INTO fact_housing VALUES(1,'2022-11-01',210000,500)")
+        result = self.db.execute(
+            "SELECT income,benchmark FROM annual_review"
+        ).fetchone()
+        self.assertEqual(result, (10.0, 19.09))

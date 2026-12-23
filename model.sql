@@ -21,3 +21,27 @@ WITH scores AS (
 )
 SELECT *, row_number() OVER (PARTITION BY month ORDER BY score DESC, id) AS position
 FROM scores;
+
+-- Rank before joining outcomes so next year's values cannot influence selection.
+CREATE VIEW annual_review AS
+WITH candidates AS (
+    SELECT id, month, value, position,
+           row_number() OVER (PARTITION BY month ORDER BY gross DESC, id) AS by_yield,
+           row_number() OVER (PARTITION BY month ORDER BY appreciation DESC, id) AS by_growth
+    FROM market_ranks
+    WHERE strftime('%m',month)='11'
+), outcomes AS (
+    SELECT c.*, 100*(f.value/c.value-1) AS change_pct
+    FROM candidates c
+    LEFT JOIN fact_housing f
+      ON f.id=c.id AND f.month=date(c.month,'+1 year')
+)
+SELECT month, count(*) AS markets,
+       round(avg(change_pct),2) AS benchmark,
+       round(avg(CASE WHEN position<=10 THEN change_pct END),2) AS combined,
+       round(avg(CASE WHEN by_yield<=10 THEN change_pct END),2) AS income,
+       round(avg(CASE WHEN by_growth<=10 THEN change_pct END),2) AS momentum
+FROM outcomes
+GROUP BY month
+HAVING count(change_pct)=(SELECT count(*) FROM dim_market)
+   AND count(*)=count(change_pct);

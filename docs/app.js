@@ -258,3 +258,28 @@ function simulate() {
 $("fields").oninput = simulate;
 $("reset").onclick = defaults;
 choose(current);
+
+function reviewHistory() {
+  const key = $("strategy").value;
+  const rows = atlas.review.map((r) => ({
+    ...r,
+    spread: r[key] - r.benchmark,
+  }));
+  const wins = rows.filter((r) => r.spread > 0).length;
+  const gap = rows.reduce((sum, r) => sum + r.spread, 0) / rows.length;
+  const signed = (n) => (n > 0 ? "+" : "") + n.toFixed(2);
+  $("summary").textContent =
+    `The top 10 grew faster than the full sample in ${wins} of ${rows.length} periods. The average gap was ${signed(gap)} percentage points.`;
+  const scale = Math.max(10, ...rows.map((r) => Math.abs(r.spread)));
+  $("comparison").innerHTML =
+    '<div class="period"><b>Period</b><b>Top 10</b><b>All 99</b><b>Growth gap</b><b>Gap (pp)</b></div>' +
+    rows
+      .map((r) => {
+        const y = Number(r.month.slice(0, 4)),
+          width = (Math.abs(r.spread) * 50) / scale;
+        return `<div class="period"><span>${y}–${String(y + 1).slice(-2)}</span><span>${pct(r[key])}</span><span>${pct(r.benchmark)}</span><div class="track"><div style="width:${width}%;margin-left:${r.spread < 0 ? 50 - width : 50}%;background:${r.spread < 0 ? "#bd562e" : "#107a69"}"></div></div><b class="${r.spread < 0 ? "negative" : "positive"}">${signed(r.spread)}</b></div>`;
+      })
+      .join("");
+}
+$("strategy").onchange = reviewHistory;
+reviewHistory();

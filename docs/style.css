@@ -336,3 +336,38 @@ footer {
     gap: 10px;
   }
 }
+#review .row {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.period {
+  display: grid;
+  grid-template-columns: 15% 13% 13% 1fr 12%;
+  align-items: center;
+  text-align: right;
+  font-size: 14px;
+  border-top: 1px solid #e8eeea;
+  padding: 10px 0;
+}
+.period > :first-child {
+  text-align: left;
+}
+.period > :nth-child(4) {
+  text-align: center;
+  margin: 0 12px;
+}
+.track {
+  background: linear-gradient(90deg, #f5f7f5 49.8%, #97aba7 50%, #f5f7f5 50.2%);
+}
+.track div {
+  height: 13px;
+}
+@media (max-width: 620px) {
+  .period {
+    font-size: 11px;
+    grid-template-columns: 17% 16% 16% 1fr 16%;
+  }
+  .period > :nth-child(4) {
+    margin: 0 4px;
+  }
+}

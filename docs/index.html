@@ -17,7 +17,7 @@
             /></svg
           >Atlas</strong
         ><a href="#overview">Overview</a><a href="#ranking">Rankings</a
-        ><a href="#scenario">Simulator</a><a href="#method">Method</a
+        ><a href="#scenario">Simulator</a><a href="#review">History</a
         ><span>Anton Motiashov</span>
       </nav>
     </header>
@@ -106,6 +106,26 @@
         <p><b id="coverage"></b></p>
         <p id="note"></p>
         <button id="reset">Reset assumptions</button>
+      </article>
+      <article id="review">
+        <small>HISTORICAL CHECK &nbsp; / &nbsp; NOVEMBER TO NOVEMBER</small>
+        <div class="row">
+          <h2>How did the top 10 perform?</h2>
+          <select id="strategy" aria-label="Ranking method">
+            <option value="combined">Atlas score</option>
+            <option value="momentum">Value growth</option>
+            <option value="income">Gross yield</option>
+          </select>
+        </div>
+        <p id="summary" aria-live="polite"></p>
+        <div id="comparison"></div>
+        <p>
+          Each November, the selected rule ranks all 99 metros. Bars show the
+          difference in average home value growth over the next 12 months, in
+          percentage points. Each market has equal weight. Only complete years
+          are included. Today's fixed sample and revised data can bias the
+          results. This comparison excludes rents, financing and costs.
+        </p>
       </article>
       <article id="method">
         <h2>How to read Atlas</h2>

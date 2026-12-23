@@ -91,7 +91,12 @@ def build(db):
         )
     if len(data) != 99:
         raise ValueError("Unexpected cohort")
-    return dict(month=end[:7], rate=rate, day=day, markets=data)
+    cursor = db.execute("SELECT * FROM annual_review ORDER BY month")
+    fields = [c[0] for c in cursor.description]
+    review = [dict(zip(fields, row)) for row in cursor]
+    if not review:
+        raise ValueError("No complete annual comparisons")
+    return dict(month=end[:7], rate=rate, day=day, markets=data, review=review)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Atlas · U.S. housing markets | Anton Motiashov</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="34" height="32" viewBox="0 0 34 32">
+            <path
+              fill="#ffab73"
+              d="M0 29 16 2l4 7L8 29zm13 0 9-16 10 16h-8l-2-4-2 4z"
+            /></svg
+          >Atlas</strong
+        ><a href="#overview">Overview</a><a href="#ranking">Rankings</a
+        ><a href="#scenario">Simulator</a><a href="#method">Method</a
+        ><span>Anton Motiashov</span>
+      </nav>
+    </header>
+    <main id="overview">
+      <div class="row top">
+        <div>
+          <small
+            >U.S. REAL ESTATE &nbsp; / &nbsp; <span id="date"></span
+          ></small>
+          <h1>Market explorer</h1>
+        </div>
+        <button id="export">↓ &nbsp; Export CSV</button>
+      </div>
+      <div class="grid">
+        <article class="map">
+          <div class="row">
+            <h2>99 metro areas</h2>
+            <select id="metric" aria-label="Map metric">
+              <option value="gross">Gross yield</option>
+              <option value="growth">Value growth</option>
+              <option value="score">Atlas score</option>
+            </select>
+          </div>
+          <svg
+            id="map"
+            viewBox="-16 -50 812 440"
+            role="group"
+            aria-label="Select a metro"
+          ></svg>
+          <div id="legend"></div>
+        </article>
+        <article class="focus">
+          <small>MARKET PROFILE</small
+          ><select id="city" aria-label="Select market"></select>
+          <div id="profile"></div>
+          <div class="row">
+            <b>Home value</b>
+            <div>
+              <button id="one">1Y</button
+              ><button class="active" id="four">4Y</button>
+            </div>
+          </div>
+          <svg
+            id="trend"
+            viewBox="0 0 350 116"
+            role="img"
+            aria-label="Home value trend"
+          ></svg
+          ><a href="#scenario">Simulate cash flow &nbsp; →</a>
+        </article>
+      </div>
+      <article id="ranking">
+        <div class="row">
+          <h2>Market rankings</h2>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search city or state"
+            aria-label="Filter markets"
+          />
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr id="cols"></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="row">
+          <span id="count"></span>
+          <div>
+            <button id="prev">← Previous</button>
+            <button id="next">Next →</button>
+          </div>
+        </div>
+      </article>
+      <article id="scenario">
+        <small>30-YEAR FIXED &nbsp; / &nbsp; ILLUSTRATIVE SCENARIO</small>
+        <h2>Rental cash flow</h2>
+        <select id="simCity" aria-label="Simulation market"></select>
+        <div class="grid">
+          <div id="fields"></div>
+          <div id="result" aria-live="polite"></div>
+        </div>
+        <p><b id="coverage"></b></p>
+        <p id="note"></p>
+        <button id="reset">Reset assumptions</button>
+      </article>
+      <article id="method">
+        <h2>How to read Atlas</h2>
+        <p>
+          <b>Where does rent go furthest relative to home values?</b> Gross
+          yield divides 12 months of typical rent by typical home value. The
+          indices cover different housing mixes. This ratio screens markets and
+          cannot predict the return on an individual property.
+        </p>
+        <p>
+          <b>Atlas score</b> averages each market’s percentile for gross yield
+          and year-over-year home value growth. The 0–100 scale measures
+          relative standing among the 99 mainland markets in this sample. Each
+          gets equal weight. Affordability, climate risk and local costs are
+          outside this score.
+        </p>
+        <p>
+          <b>Sources</b> &nbsp;
+          <a href="https://www.zillow.com/research/data/">Zillow Research</a> ·
+          ZHVI, smoothed and seasonally adjusted, and ZORI, smoothed.
+          <a href="https://fred.stlouisfed.org/series/MORTGAGE30US"
+            >Freddie Mac via FRED</a
+          >
+          · U.S. 30-year fixed rate. Map markers indicate approximate city
+          locations. Historical observations may be revised.
+        </p>
+      </article>
+      <footer>
+        Atlas &nbsp; / &nbsp; Built by
+        <a href="https://github.com/motbottt">Anton Motiashov</a>
+      </footer>
+    </main>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
